@@ -8,9 +8,9 @@ genre: Stealth FPS
 dates: July 2021 to January 2023
 note: Studio shutdown
 location: Truro, Cornwall, United Kingdom [Hybrid]
-cover: /images/igiorigins.jpg
+cover: /images/igi-origins.jpg
 cover_alt: "IGI: Origins key art"
-media: {type: video, src: "https://www.youtube.com/watch?v=jOtCTlEfFLg&t=6s", poster: /images/igiorigins.jpg, title: "IGI Origins video", caption: "Gameplay reveal · 2:21"}
+media: {type: video, src: "https://www.youtube.com/watch?v=jOtCTlEfFLg&t=6s", poster: /images/igi-origins.jpg, title: "IGI Origins video", caption: "Gameplay reveal · 2:21"}
 tags: [C++, Unreal Engine 4 & 5]
 highlights: [Led AI task force, Owned AI systems, Built cover and squad AI]
 skills: [C++, Unreal Engine 4 & 5, Unreal Insights, Gameplay Systems, AI Systems, Utility AI, Environment Query System, Perception System, Cover System, Squad AI]

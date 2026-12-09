@@ -59,20 +59,10 @@ h1.page { font-size: clamp(1.375rem, 3vw, 1.875rem); margin: 40px 0 8px; }
 h1.page::before { content: "> "; color: var(--accent); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-.card { display: flex; flex-direction: column; background: var(--surface); border: 0; text-decoration: none; color: var(--text); overflow: hidden; transition: border-color .15s, transform .15s; }
-.card:hover { transform: translateY(-2px); color: var(--text); }
-.card .cover { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; background: var(--cover-bg); }
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); text-decoration: none; color: var(--text); overflow: hidden; transition: border-color .15s, transform .15s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--text); }
+.card .cover { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; background: var(--cover-bg); border-bottom: 1px solid var(--border); }
 .card .cover.placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--dim); text-transform: uppercase; font-size: 0.8125rem; letter-spacing: 0.08em; }
-/* Each card is a small terminal window: a title bar with three dots and the entry's path. */
-.card .bar { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: #17201d; border-bottom: 1px solid var(--border); font-size: 0.75rem; color: var(--dim); transition: background .15s, color .15s; }
-.card .dots, .card .dots::before, .card .dots::after { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-dim); }
-.card .dots { position: relative; flex: none; margin-right: 26px; }
-.card .dots::before, .card .dots::after { content: ""; position: absolute; top: 0; }
-.card .dots::before { left: 12px; }
-.card .dots::after { left: 24px; }
-.card .path { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card:hover .bar { background: var(--accent); color: var(--bg); }
-.card:hover .dots, .card:hover .dots::before, .card:hover .dots::after { background: var(--bg); }
 .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card h3 { margin: 0; font-size: 1rem; }
 .card .meta { color: var(--dim); font-size: 0.8125rem; }
@@ -142,4 +132,4 @@ h1.page + .facts { margin-top: 24px; }
   .timeline { --stop: 46px; }
   .timeline li { column-gap: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .card, .card .bar, .back, .player .play { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .back, .player .play { transition: none; } }

@@ -8,7 +8,7 @@ genre: MMORPG
 dates: April 2024 to February 2026
 note: Studio shutdown
 location: San Diego, CA, United States [Remote]
-cover: /images/ashesofcreation.jpg
+cover: /images/ashes-of-creation.jpg
 cover_alt: Ashes of Creation key art
 media: {type: video, src: "https://www.youtube.com/watch?v=iGSoApuHbO0", title: "Ashes of Creation video", caption: "Early Access trailer: The Return to Verra · 1:30"}
 tags: [C++, Unreal Engine 5]
