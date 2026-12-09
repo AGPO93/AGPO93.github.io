@@ -1,3 +1,16 @@
 {% macro tags(items) -%}
 <div class="tags">{% for item in items %}<span class="tag"><i aria-hidden="true">[</i>{{ item }}<i aria-hidden="true">]</i></span>{% endfor %}</div>
 {%- endmacro %}
+
+{# A YouTube thumbnail that static/js/video.js swaps for the player on click; without the script it links to YouTube. #}
+{% macro video(clip, lazy=false) -%}
+<figure class="media video">
+  <div class="frame">
+    <a class="player" href="https://www.youtube.com/watch?v={{ clip.id }}{% if clip.start %}&amp;t={{ clip.start }}s{% endif %}" data-video="{{ clip.id }}"{% if clip.start %} data-start="{{ clip.start }}"{% endif %} data-title="{{ clip.title }}" aria-label="Play {{ clip.title }}">
+      <img src="{{ clip.poster or 'https://i.ytimg.com/vi/' ~ clip.id ~ '/maxresdefault.jpg' }}" alt=""{% if lazy %} loading="lazy"{% endif %}>
+      <span class="play" aria-hidden="true">play</span>
+    </a>
+  </div>
+  {% if clip.caption %}<figcaption>{{ clip.caption }}</figcaption>{% endif %}
+</figure>
+{%- endmacro %}

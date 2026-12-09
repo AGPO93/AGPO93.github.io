@@ -1,22 +1,27 @@
 ---
-title: "Casual Mobile Games"
-card_title: "Casual Mobile Games"
+title: "Web-Based Casino Games"
+card_title: "Web-Based Casino Games"
 company: Scientific Games
-order: 4
+order: 6
 role: Associate Developer
-genre: Casual Mobile Games
+genre: Casino Games
 dates: July 2019 to July 2021
 location: Bristol, United Kingdom [Hybrid]
 cover: /images/scientificgames.jpg
-cover_alt: Scientific Games screenshot
-media: {type: image, src: /images/scientificgames.jpg, alt: Scientific Games screenshot}
+cover_alt: Scientific Games logo
+media: {type: image, src: /images/scientificgames.jpg, alt: Scientific Games logo}
 tags: [TypeScript, JavaScript]
-highlights: [Shipped six titles, Shipped top performing title, Led small teams, Mentored junior developers]
-skills: [JavaScript, TypeScript, Proprietary Framework, Gameplay Systems]
+highlights: [Shipped six titles, Led frontend on later titles, Mentored a junior developer]
+skills: [JavaScript, TypeScript, Proprietary Framework, Gameplay Systems, Frontend Development]
 ---
-- Worked on interactive casino games for web and mobile platforms, developing and shipping six titles, including Marvelous Mouse Coin Combo, which became one of the company's most played releases of 2021.
-- Developed gameplay features, UI systems, and game logic using TypeScript and JavaScript within a proprietary engine.
-- Gained full lifecycle experience. From prototyping and feature development to debugging, polish, and live deployment.
-- Worked in a self-organizing Agile team, collaborating closely with designers, artists, and QA to deliver high-quality features.
-- Led small feature teams on three projects, mentored junior developers, and participated in regular code reviews.
-- Contributed to performance improvements and engine-level updates, enhancing maintainability and scalability.
+This was my first job in games. They weren't the kind of games I'm most passionate about, but it was a great introduction to professional software engineering, and to working in a mid-size team: about 15 developers among roughly 40 people, with designers, artists and producers. I built gameplay features, UI and game logic for casino games in desktop and mobile browsers, with layouts that adapted across screen sizes, in TypeScript and JavaScript on the company's proprietary framework.
+
+Our projects were much smaller than a typical game, so I got a lot of reps: I went through the full life cycle six times, once for each title I shipped, and one of them topped the company's most-played list for a while. That taught me what each stage demands, from fast prototyping early on, to slowing down for quality and detail later, to support and bug fixing after release.
+
+### From a supporting role to owning projects
+
+I started in a supporting role on a few projects. After about a year, the quality of my work had earned the team's trust, and I became the primary developer on my projects, working with a junior developer.
+
+* **Mentoring:** I mentored the junior developer I worked with, delegating tasks and reviewing their code closely.
+* **Code reviews:** reviews raised the bar for my own work, and showed me how other developers solved the same problems.
+* **Shared framework:** I contributed to the framework we shared with other studios in the company. A larger company-wide team maintained it, so my changes went through its stricter review.

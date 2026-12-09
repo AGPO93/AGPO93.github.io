@@ -59,9 +59,20 @@ h1.page { font-size: clamp(1.375rem, 3vw, 1.875rem); margin: 40px 0 8px; }
 h1.page::before { content: "> "; color: var(--accent); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); text-decoration: none; color: var(--text); overflow: hidden; transition: border-color .15s, transform .15s; }
-.card:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--text); }
-.card .cover { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; background: var(--cover-bg); border-bottom: 1px solid var(--border); }
+.card { display: flex; flex-direction: column; background: var(--surface); border: 0; text-decoration: none; color: var(--text); overflow: hidden; transition: border-color .15s, transform .15s; }
+.card:hover { transform: translateY(-2px); color: var(--text); }
+.card .cover { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; background: var(--cover-bg); }
+.card .cover.placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--dim); text-transform: uppercase; font-size: 0.8125rem; letter-spacing: 0.08em; }
+/* Each card is a small terminal window: a title bar with three dots and the entry's path. */
+.card .bar { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: #17201d; border-bottom: 1px solid var(--border); font-size: 0.75rem; color: var(--dim); transition: background .15s, color .15s; }
+.card .dots, .card .dots::before, .card .dots::after { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-dim); }
+.card .dots { position: relative; flex: none; margin-right: 26px; }
+.card .dots::before, .card .dots::after { content: ""; position: absolute; top: 0; }
+.card .dots::before { left: 12px; }
+.card .dots::after { left: 24px; }
+.card .path { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card:hover .bar { background: var(--accent); color: var(--bg); }
+.card:hover .dots, .card:hover .dots::before, .card:hover .dots::after { background: var(--bg); }
 .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card h3 { margin: 0; font-size: 1rem; }
 .card .meta { color: var(--dim); font-size: 0.8125rem; }
@@ -71,27 +82,64 @@ h1.page::before { content: "> "; color: var(--accent); }
 .tag { font-size: 0.8125rem; color: var(--accent); }
 .tag i { font-style: normal; color: var(--accent-dim); }
 
-footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--dim); font-size: 0.8125rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-.back { display: inline-block; margin-top: 24px; color: var(--dim); text-decoration: none; }
-.back::before { content: "<-- "; color: var(--accent); }
-.back:hover { color: var(--text); }
-.back.bottom { margin-top: 40px; }
+.back { display: inline-block; margin-top: 40px; padding: 8px 16px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; transition: background .15s, color .15s; }
+.back::before { content: "\2190\00a0"; content: "\2190\00a0" / ""; }
+.back:hover { background: var(--accent); color: var(--bg); }
 .media { margin: 16px 0 24px; max-width: 720px; }
 .media img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); }
-.media.video { aspect-ratio: 16 / 9; }
-.media.video iframe { width: 100%; height: 100%; border: 1px solid var(--border); }
+.media .frame { aspect-ratio: 16 / 9; border: 1px solid var(--border); background: var(--cover-bg); }
+.media .frame > * { display: block; width: 100%; height: 100%; border: 0; }
+.player { position: relative; }
+.media .player img { width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; }
+.player .play { position: absolute; left: 16px; bottom: 16px; padding: 8px 16px; border: 1px solid var(--accent); background: var(--bg); color: var(--accent); font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; transition: background .15s, color .15s; }
+.player .play::before { content: "\25B6\FE0E\00a0"; }
+.player:hover .play, .player:focus-visible .play { background: var(--accent); color: var(--bg); }
+/* A small logo shows at its own size on a panel of its background colour, so it is never enlarged. */
+.media.logo { display: flex; justify-content: center; padding: 24px 0; border: 1px solid var(--border); }
+.media.logo img { width: 200px; border: 0; }
+.media figcaption { margin-top: 8px; text-align: center; color: var(--dim); font-size: 0.8125rem; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; margin: 0 0 8px; }
 .facts dt { color: var(--dim); }
 .facts dt::before { content: "> "; color: var(--accent); }
 .facts dd { margin: 0; }
+h1.page + .facts { margin-top: 24px; }
 .prose { max-width: 70ch; }
+.prose p { margin: 0 0 14px; }
+.prose h3 { font-size: 0.9375rem; color: var(--text-strong); margin: 32px 0 10px; }
+.prose h3::before { content: "### "; color: var(--accent); }
 .prose ul { list-style: none; padding: 0; margin: 0; }
 .prose li { position: relative; padding-left: 20px; margin-bottom: 10px; }
 .prose li::before { content: "*"; position: absolute; left: 0; color: var(--accent); }
+.prose strong { color: var(--text-strong); }
+
+/* About page: photo, then a timeline whose stops are round photos or small ring markers on a dotted line. */
+.about-top { display: flex; justify-content: space-between; gap: 32px; align-items: center; max-width: 640px; margin-top: 40px; }
+.about-top h1.page { margin: 0; }
+.about-top .sub { margin: 8px 0 0; }
+.portrait { flex: none; width: 166px; height: 166px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; display: block; background: var(--cover-bg); }
+.timeline { --stop: 56px; list-style: none; margin: 0; padding: 0; max-width: 640px; }
+.timeline li { display: grid; grid-template-columns: var(--stop) minmax(0, 1fr); column-gap: 16px; }
+.timeline .rail { position: relative; display: flex; justify-content: center; align-items: flex-start; }
+.timeline .rail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 10px; margin-left: -5px; background: radial-gradient(circle, var(--accent-dim) 1.5px, transparent 2px) center top / 10px 10px repeat-y; }
+.timeline li:first-child .rail::before { top: 12px; }
+.timeline li:last-child .rail::before { bottom: auto; height: 12px; }
+.stop-photo { position: relative; width: var(--stop); height: var(--stop); border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; background: var(--cover-bg); }
+.stop { position: relative; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); }
+.stop::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--accent); }
+.timeline .entry { min-width: 0; padding-bottom: 28px; }
+.timeline li:last-child .entry { padding-bottom: 0; }
+.timeline .when { color: var(--accent); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.timeline h3 { margin: 2px 0; font-size: 0.9375rem; color: var(--text-strong); text-transform: uppercase; line-height: 1.4; }
+.timeline p { margin: 0; color: var(--dim); font-size: 0.875rem; }
+.timeline .photo { display: block; width: 360px; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 10px; border: 1px solid var(--border); }
 
 @media (max-width: 600px) {
   nav a { margin-left: 14px; }
   .facts { grid-template-columns: 1fr; gap: 0; }
   .facts dd { margin-bottom: 8px; }
+  .about-top { gap: 20px; }
+  .portrait { width: 112px; height: 112px; }
+  .timeline { --stop: 46px; }
+  .timeline li { column-gap: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .card .bar, .back, .player .play { transition: none; } }

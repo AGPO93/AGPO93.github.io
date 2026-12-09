@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="about-top">
+  <div>
+    <h1 class="page">{{ about.title }}</h1>
+    {% if about.intro %}<p class="sub">{{ about.intro }}</p>{% endif %}
+  </div>
+  {% if about.photo %}<img class="portrait" src="{{ about.photo }}" alt="{{ about.photo_alt }}">{% endif %}
+</div>
+<h2>Timeline</h2>
+<ol class="timeline">
+{% for m in about.milestones %}
+  <li>
+    <div class="rail">
+      {% if m.size == "round" and m.photo %}<img class="stop-photo" src="{{ m.photo }}" alt="{{ m.photo_alt }}">
+      {% else %}<span class="stop"></span>{% endif %}
+    </div>
+    <div class="entry">
+      <span class="when">{{ m.year }}</span>
+      <h3>{{ m.title }}</h3>
+      {% if m.text %}<p>{{ m.text }}</p>{% endif %}
+      {% if m.size == "large" and m.photo %}<img class="photo" src="{{ m.photo }}" alt="{{ m.photo_alt }}">{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ol>
+{% endblock %}

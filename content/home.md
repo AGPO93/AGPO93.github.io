@@ -1,5 +1,5 @@
 ---
-lede: Gameplay Engineer with 7 years of experience, specializing in C++ and Unreal Engine, with a shipped AAA title.
-skills: [C++, Unreal Engine, Gameplay Systems, AI, Multiplayer, Tools, Profiling, Optimization]
+lede: Senior Gameplay Engineer with 7 years of experience in C++ and Unreal Engine, building gameplay, AI, multiplayer and tools for live games, including a AAA MMORPG with 20k+ daily players at peak.
+skills: [C++, Unreal Engine, Gameplay Systems, Game AI, Technical Leadership, Multiplayer, Tools, Profiling]
 ---
-Strong background building and owning systems in networked, multi-threaded projects, tools, and performance optimization.
+I build the systems a game stands on: core gameplay, AI, networked multiplayer, and the tools and tests that keep them reliable in live, multi-server games.
